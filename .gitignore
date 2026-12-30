@@ -1,0 +1,39 @@
+# Python
+.venv/
+.uv-cache/
+.uv-python/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# App data
+data/
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Local env
+.env
+.env.local
+.DS_Store
+*.log
+test-results/
+playwright-report/
+.docker/
+.npm-cache/
+test-assets/
+
+# Déploiement natif (scripts/deploy.sh)
+.deploy/
+
+# Export public (scripts/export-github.sh)
+.export-github/

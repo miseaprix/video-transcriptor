@@ -1,0 +1,87 @@
+name: transcribe
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: transcribe-backend:latest
+    container_name: transcribe-backend
+    restart: unless-stopped
+    init: true
+    environment:
+      APP_NAME: "${APP_NAME:-Transcribe}"
+      APP_TAGLINE: "${APP_TAGLINE:-Studio de transcription}"
+      BRAND_PRIMARY: "${BRAND_PRIMARY:-#5955E8}"
+      BRAND_SECONDARY: "${BRAND_SECONDARY:-#8CA8F7}"
+      BRAND_SOFT: "${BRAND_SOFT:-#EEEDFF}"
+      BRAND_INK: "${BRAND_INK:-#17172D}"
+      BRAND_LOGO_URL: "${BRAND_LOGO_URL:-}"
+      DATA_DIR: /data
+      MEDIA_DIR: /data/media
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/transcribe.db}
+      HF_HOME: /data/huggingface
+      XDG_CACHE_HOME: /data/cache
+      WHISPER_ENGINE: ${WHISPER_ENGINE:-auto}
+      WHISPER_MODEL: ${WHISPER_MODEL:-auto}
+      WHISPER_LANGUAGE: ${WHISPER_LANGUAGE:-auto}
+      WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-auto}
+      MAX_FILE_SIZE_MB: ${MAX_FILE_SIZE_MB:-2048}
+      MAX_DURATION_MINUTES: ${MAX_DURATION_MINUTES:-180}
+      MAX_YOUTUBE_HEIGHT: ${MAX_YOUTUBE_HEIGHT:-1080}
+      MAX_CONCURRENT_JOBS: ${MAX_CONCURRENT_JOBS:-1}
+      YOUTUBE_COOKIES_FILE: ${YOUTUBE_COOKIES_FILE:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_JSON: ${LOG_JSON:-true}
+      LOG_FILE: ${LOG_FILE:-}
+      LOG_FILE_MAX_MB: ${LOG_FILE_MAX_MB:-10}
+      LOG_FILE_BACKUPS: ${LOG_FILE_BACKUPS:-5}
+      TRANSCRIPTION_HEARTBEAT_SECONDS: ${TRANSCRIPTION_HEARTBEAT_SECONDS:-30}
+      AI_MAX_CONCURRENT_JOBS: ${AI_MAX_CONCURRENT_JOBS:-1}
+      AI_SILENCE_TIMEOUT_SECONDS: ${AI_SILENCE_TIMEOUT_SECONDS:-300}
+      AI_REQUEST_TIMEOUT_SECONDS: ${AI_REQUEST_TIMEOUT_SECONDS:-900}
+      TEMP_RETENTION_HOURS: ${TEMP_RETENTION_HOURS:-24}
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - ${DATA_PATH:-./data}:/data
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_COMMIT: ${VITE_COMMIT:-dev}
+    image: transcribe-frontend:latest
+    container_name: transcribe-frontend
+    restart: unless-stopped
+    init: true
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

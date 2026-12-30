@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #5955e8;
+  --brand-rgb: 89 85 232;
+  --brand-secondary: #8ca8f7;
+  --brand-soft: #eeedff;
+  --brand-ink: #17172d;
+
+  --canvas-rgb: 248 249 253;
+  --surface-rgb: 255 255 255;
+  --surface-soft-rgb: 250 250 253;
+  --surface-muted-rgb: 244 244 250;
+  --surface-hover-rgb: 242 242 249;
+  --line-rgb: 233 233 242;
+  --line-strong-rgb: 216 215 230;
+  --ink-rgb: 23 23 45;
+  --ink-soft-rgb: 78 77 104;
+  --ink-muted-rgb: 126 125 150;
+  --ink-faint-rgb: 166 165 185;
+  --overlay-rgb: 20 20 42;
+
+  --success-rgb: 31 157 118;
+  --success-soft: #eaf9f4;
+  --success-line: #c8eee3;
+  --warning-rgb: 183 121 31;
+  --warning-soft: #fff7e8;
+  --warning-line: #f0dfb8;
+  --danger-rgb: 209 75 90;
+  --danger-soft: #fdeeF1;
+  --danger-line: #f6d4da;
+  --youtube-rgb: 212 72 72;
+
+  --shadow-card: 0 1px 2px rgba(23, 23, 45, 0.03), 0 12px 32px -20px rgba(38, 37, 84, 0.18);
+  --shadow-lift: 0 2px 4px rgba(23, 23, 45, 0.03), 0 24px 48px -24px rgba(55, 52, 130, 0.24);
+  --shadow-glow: 0 16px 40px -16px rgba(89, 85, 232, 0.45);
+
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+.dark {
+  --canvas-rgb: 10 11 19;
+  --surface-rgb: 20 21 34;
+  --surface-soft-rgb: 25 26 41;
+  --surface-muted-rgb: 31 32 50;
+  --surface-hover-rgb: 37 38 57;
+  --line-rgb: 43 45 64;
+  --line-strong-rgb: 56 59 82;
+  --ink-rgb: 244 244 250;
+  --ink-soft-rgb: 199 198 216;
+  --ink-muted-rgb: 148 147 169;
+  --ink-faint-rgb: 139 138 160;
+  --overlay-rgb: 3 4 10;
+
+  --success-rgb: 86 214 172;
+  --success-soft: #14362d;
+  --success-line: #235b4a;
+  --warning-rgb: 242 198 109;
+  --warning-soft: #3a2f16;
+  --warning-line: #5c491f;
+  --danger-rgb: 255 138 151;
+  --danger-soft: #3a1c25;
+  --danger-line: #5e2b37;
+  --youtube-rgb: 255 133 133;
+  --brand-soft: rgb(89 85 232 / 0.18);
+  --brand-ink: #f4f4fa;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.18), 0 18px 40px -26px rgba(0, 0, 0, 0.65);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.22), 0 28px 56px -26px rgba(0, 0, 0, 0.75);
+  --shadow-glow: 0 18px 44px -18px rgba(89, 85, 232, 0.55);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-canvas font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(900px 520px at 92% -8%, rgba(140, 168, 247, 0.16), transparent 68%),
+      radial-gradient(760px 480px at 8% -12%, rgba(190, 184, 255, 0.2), transparent 70%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(1000px 620px at 92% -8%, rgba(89, 85, 232, 0.16), transparent 68%),
+      radial-gradient(800px 520px at 8% -12%, rgba(140, 168, 247, 0.09), transparent 70%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-[-0.025em];
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 30%, transparent);
+    color: rgb(var(--ink-rgb));
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--brand) 72%, white);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--line-strong-rgb));
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--ink-faint-rgb));
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-line/70 bg-surface/70 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-soft shadow-sm backdrop-blur;
+  }
+
+  .gradient-text {
+    background: linear-gradient(110deg, var(--brand) 8%, #7d72f2 48%, #8ca8f7 96%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .soft-grid {
+    background-image:
+      linear-gradient(rgba(89, 85, 232, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(89, 85, 232, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .dark .soft-grid {
+    background-image:
+      linear-gradient(rgba(150, 145, 250, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(150, 145, 250, 0.08) 1px, transparent 1px);
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-surface-muted;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .dark .text-brand {
+    color: color-mix(in srgb, var(--brand) 58%, white);
+  }
+
+  .dark .text-brand-700 {
+    color: color-mix(in srgb, var(--brand) 42%, white);
+  }
+
+  .dark .text-brand-800 {
+    color: color-mix(in srgb, var(--brand) 30%, white);
+  }
+
+  .dark .hover\:text-brand-700:hover {
+    color: color-mix(in srgb, var(--brand) 30%, white);
+  }
+
+  .dark .hover\:text-brand-800:hover {
+    color: color-mix(in srgb, var(--brand) 20%, white);
+  }
+
+  .dark .group:hover .group-hover\:text-brand-700 {
+    color: color-mix(in srgb, var(--brand) 42%, white);
+  }
+
+  .dark .group:hover .group-hover\:text-brand-800 {
+    color: color-mix(in srgb, var(--brand) 30%, white);
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
